@@ -1,0 +1,59 @@
+{
+  "_comment": "Thay contract_address và replay_call bằng dữ liệu thực từ tập hợp đồng có vi phạm đã ghi nhận",
+  "contracts": [
+    {
+      "id": "contract_A",
+      "address": "0x0000000000000000000000000000000000000001",
+      "label": "MockERC20Vault",
+      "known_violation_tx": "0xabc...000",
+      "replay_call": {
+        "selector": "0xa9059cbb",
+        "calldata": "0x000...001"
+      },
+      "invariants": [
+        {
+          "id": "phi_1",
+          "label": "totalSupply >= sumBalances",
+          "read_set": ["0x0", "0x1"],
+          "protection_weight": 1.0
+        },
+        {
+          "id": "phi_2",
+          "label": "owner != address(0)",
+          "read_set": ["0x2"],
+          "protection_weight": 0.5
+        },
+        {
+          "id": "phi_3",
+          "label": "allowance[x][y] <= totalSupply",
+          "read_set": ["0x0", "0x3"],
+          "protection_weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "contract_B",
+      "address": "0x0000000000000000000000000000000000000002",
+      "label": "MockLendingPool",
+      "known_violation_tx": "0xdef...000",
+      "replay_call": {
+        "selector": "0xe8eda9df",
+        "calldata": "0x000...002"
+      },
+      "invariants": [
+        {
+          "id": "phi_1",
+          "label": "collateral[u] * ltv >= borrow[u]",
+          "read_set": ["0x0", "0x1", "0x2"],
+          "protection_weight": 1.0
+        },
+        {
+          "id": "phi_2",
+          "label": "reserveFactor in [0, 1e18]",
+          "read_set": ["0x3"],
+          "protection_weight": 0.3
+        }
+      ]
+    }
+  ]
+}
