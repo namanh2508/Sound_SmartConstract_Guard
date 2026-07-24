@@ -1,0 +1,34 @@
+{
+  "fork": {
+    "block_number": 14684813,
+    "rpc_env_var": "MAINNET_RPC_URL",
+    "chain_id": 1,
+    "client_version": "anvil/v0.2.0"
+  },
+  "gas": {
+    "cost_per_read_slot": 2100,
+    "cost_per_warm_read": 100,
+    "comment": "c_r = 2100 (cold SLOAD, EIP-2929); warm hit = 100"
+  },
+  "budget_selector": {
+    "budgets_to_sweep": [5000, 10000, 20000, 50000, 100000],
+    "greedy_tie_break": "weight_desc"
+  },
+  "adversarial": {
+    "seeds": [42, 137, 2024, 31337, 99999],
+    "max_iterations_per_seed": 1000,
+    "strategy": "random_then_directed"
+  },
+  "statistical": {
+    "bootstrap_n": 10000,
+    "confidence_level": 0.95,
+    "wilcoxon_alpha": 0.05
+  },
+  "output": {
+    "results_dir": "results",
+    "plots_dir": "plots",
+    "table_rq1": "results/rq1/gas_vs_lower_bound.csv",
+    "table_rq2": "results/rq2/pareto_overhead.csv",
+    "table_rq3": "results/rq3/bypass_attempts.csv"
+  }
+}

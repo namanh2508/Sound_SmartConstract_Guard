@@ -150,12 +150,18 @@ def sweep_budgets(
 
 # ── Load config ───────────────────────────────────────────────────────────────
 
-def load_invariants(guards_json: Path, contract_id: str) -> list[Invariant]:
+def load_invariants(guards_json: Path, contract_id: str | None) -> list[Invariant]:
     with open(guards_json) as f:
         cfg = json.load(f)
 
-    for contract in cfg["contracts"]:
-        if contract["id"] == contract_id:
+    contracts = cfg.get("contracts", [])
+    if not contracts:
+        raise ValueError("guards.json không chứa contract nào")
+
+    resolved_contract_id = contract_id or contracts[0]["id"]
+
+    for contract in contracts:
+        if contract["id"] == resolved_contract_id:
             return [
                 Invariant(
                     id=inv["id"],
@@ -165,7 +171,7 @@ def load_invariants(guards_json: Path, contract_id: str) -> list[Invariant]:
                 )
                 for inv in contract["invariants"]
             ]
-    raise ValueError(f"Contract '{contract_id}' không tìm thấy trong guards.json")
+    raise ValueError(f"Contract '{resolved_contract_id}' không tìm thấy trong guards.json")
 
 
 # ── Entry point ───────────────────────────────────────────────────────────────
@@ -173,7 +179,7 @@ def load_invariants(guards_json: Path, contract_id: str) -> list[Invariant]:
 def main() -> None:
     import argparse
     parser = argparse.ArgumentParser(description="Algorithm 1: Budget Selector")
-    parser.add_argument("--contract", default="contract_A", help="contract id trong guards.json")
+    parser.add_argument("--contract", default=None, help="contract id trong guards.json")
     parser.add_argument("--budget", type=int, nargs="+", default=None,
                         help="Danh sách ngân sách B (gas). Mặc định lấy từ experiment.json")
     args = parser.parse_args()
@@ -183,15 +189,20 @@ def main() -> None:
         exp_cfg = json.load(f)
     budgets = args.budget or exp_cfg["budget_selector"]["budgets_to_sweep"]
 
-    print(f"\n=== Budget Selector (Algorithm 1) — {args.contract} ===")
-    invariants = load_invariants(GUARDS_CONFIG, args.contract)
+    with open(GUARDS_CONFIG) as f:
+        guard_cfg = json.load(f)
+    default_contract_id = guard_cfg["contracts"][0]["id"] if guard_cfg.get("contracts") else None
+    resolved_contract_id = args.contract or default_contract_id
+
+    print(f"\n=== Budget Selector (Algorithm 1) — {resolved_contract_id} ===")
+    invariants = load_invariants(GUARDS_CONFIG, resolved_contract_id)
     print(f"Tổng {len(invariants)} bất biến, sweep {len(budgets)} mức B\n")
 
     results = sweep_budgets(invariants, budgets)
 
     # Xuất kết quả
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    out_path = RESULTS_DIR / f"budget_sweep_{args.contract}.json"
+    out_path = RESULTS_DIR / f"budget_sweep_{resolved_contract_id}.json"
     with open(out_path, "w") as f:
         json.dump([r.to_dict() for r in results], f, indent=2)
     print(f"\n✓ Kết quả lưu tại: {out_path}")

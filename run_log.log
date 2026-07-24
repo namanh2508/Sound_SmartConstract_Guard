@@ -1,0 +1,515 @@
+PS D:\PCWuan\Research\Sound_SmartConstract_Guard> bash -lc '/home/mihwuan/.foundry/bin/forge --version'
+forge Version: 1.7.1
+Commit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8
+Build Timestamp: 2026-05-08T07:50:55.527285345Z (1778226655)
+Build Profile: dist
+PS D:\PCWuan\Research\Sound_SmartConstract_Guard> bash -lc 'cd /mnt/d/PCWuan/Research/Sound_SmartConstract_Guard/Sound_SmartConstract_Guard && /home/mihwuan/.foundry/bin/forge --version'
+forge Version: 1.7.1
+Commit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8
+Build Timestamp: 2026-05-08T07:50:55.527285345Z (1778226655)
+Build Profile: dist
+
+
+
+
+
+
+
+PS D:\PCWuan\Research\Sound_SmartConstract_Guard\Sound_SmartConstract_Guard> make setup
+bash scripts/setup.sh
+=== Gas Guard Experiment Setup ===
+
+[1/4] Kiểm tra Foundry...
+  → Cài đặt Foundry...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   167    0   167    0     0    871      0 --:--:-- --:--:-- --:--:--   874
+100  2198  100  2198    0     0   6158      0 --:--:-- --:--:-- --:--:--  6158
+Installing foundryup...
+
+Detected your preferred shell is bash and added foundryup to PATH.
+Run 'source /home/mihwuan/.bashrc' or start a new terminal session to use foundryup.
+Then, simply run 'foundryup' to install Foundry.
+
+
+.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx
+
+ ╔═╗ ╔═╗ ╦ ╦ ╔╗╔ ╔╦╗ ╦═╗ ╦ ╦         Portable and modular toolkit
+ ╠╣  ║ ║ ║ ║ ║║║  ║║ ╠╦╝ ╚╦╝    for Ethereum Application Development
+ ╚   ╚═╝ ╚═╝ ╝╚╝ ═╩╝ ╩╚═  ╩                 written in Rust.
+
+.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx
+
+Repo       : https://github.com/foundry-rs/foundry
+Book       : https://book.getfoundry.sh/
+Chat       : https://t.me/foundry_rs/
+Support    : https://t.me/foundry_support/
+Contribute : https://github.com/foundry-rs/foundry/blob/HEAD/CONTRIBUTING.md
+
+.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx.xOx
+
+foundryup: checking if foundryup is up to date...
+foundryup: foundryup is up to date.
+foundryup: fetching latest release tag from foundry-rs/foundry...
+foundryup: resolved release tag: v1.7.1
+foundryup: installing foundry (version v1.7.1, tag v1.7.1)
+foundryup: checking if forge, cast, anvil, and chisel for v1.7.1 version are already installed
+######################################################################### 100.0%
+foundryup: found attestation for v1.7.1 version, downloading attestation artifact, checking...
+######################################################################### 100.0%
+foundryup: version v1.7.1 already installed and verified, activating...
+foundryup: use - forge 1.7.1 (4072e48705 2026-05-08T07:50:55.527285345Z)
+foundryup: use - cast 1.7.1 (4072e48705 2026-05-08T07:50:55.527285345Z)
+foundryup: use - anvil 1.7.1 (4072e48705 2026-05-08T07:50:55.527285345Z)
+foundryup: use - chisel 1.7.1 (4072e48705 2026-05-08T07:50:55.527285345Z)
+
+[2/4] Cài thư viện Solidity...
+Installing forge-std in /mnt/d/PCWuan/Research/Sound_SmartConstract_Guard/Sound_SmartConstract_Guard/lib/forge-std (url: https://github.com/foundry-rs/forge-std, tag: None)
+Cloning into '/mnt/d/PCWuan/Research/Sound_SmartConstract_Guard/Sound_SmartConstract_Guard/lib/forge-std'...
+remote: Enumerating objects: 3050, done.
+remote: Counting objects: 100% (339/339), done.
+remote: Compressing objects: 100% (158/158), done.
+remote: Total 3050 (delta 292), reused 182 (delta 181), pack-reused 2711 (from 4)
+Receiving objects: 100% (3050/3050), 1.17 MiB | 4.64 MiB/s, done.
+Resolving deltas: 100% (2038/2038), done.
+    Installed forge-std tag=v1.16.2@bf647bd6046f2f7da30d0c2bf435e5c76a780c1b
+  ✓ forge-std đã cài
+
+[3/4] Chuẩn bị Python venv...
+  ✓ Tạo .venv
+  ✓ Python packages đã cài
+
+[4/4] Kiểm tra .env...
+  ✓ Tạo .env mẫu — HÃY điền MAINNET_RPC_URL trước khi chạy thí nghiệm
+
+=== Setup hoàn tất ===
+Bước tiếp theo:
+  1. Điền MAINNET_RPC_URL trong .env
+  2. Điền thông tin hợp đồng thực vào config/guards.json
+  3. bash scripts/run_all.sh
+PS D:\PCWuan\Research\Sound_SmartConstract_Guard\Sound_SmartConstract_Guard> 
+
+
+Chọn ra một vụ hack kinh điển, rất nổi tiếng trong giới bảo mật DeFi 
+và thường xuyên được dùng làm mẫu thử: Rari Capital (Fuse Pool) Exploit 
+(tháng 4/2022). Vụ này khai thác lỗi Reentrancy thông qua hàm borrow().
+[20220430 Rari Capital/Fei Protocol](#20220430-rari-capitalfei-protocol---flashloan-attack--reentrancy)
+
+
+PC MINH QUÂN@LAPTOP-4OTK8GAL MINGW64 /d/PCWuan/Research/Sound_SmartConstract_Guard/Sound_SmartConstract_Guard (main)
+$ python analysis/gas_measurer.py
+
+=== RQ1: Gas Measurement ===
+→ Khởi động anvil fork tại block 14684813...
+✓ Anvil kết nối: block 14684813
+  ⚠ rari_fETH_127/phi_reentrancy reverted: ('execution reverted', '0x')
+  rari_fETH_127/phi_reentrancy: lb=2100, gas=0, ratio=0.0000
+→ Anvil đã dừng
+
+✓ Kết quả lưu tại: D:\PCWuan\Research\Sound_SmartConstract_Guard\Sound_SmartConstract_Guard\results\rq1\gas_vs_lower_bound.csv
+
+Tóm tắt ratio gas/lower_bound:
+  min=0.0000  max=0.0000  mean=0.0000
+
+PC MINH QUÂN@LAPTOP-4OTK8GAL MINGW64 /d/PCWuan/Research/Sound_SmartConstract_Guard/Sound_SmartConstract_Guard (main)
+$ 
+
+
+
+PC MINH QUÂN@LAPTOP-4OTK8GAL MINGW64 /d/PCWuan/Research/Sound_SmartConstract_Guard/Sound_SmartConstract_Guard (main)
+$ python analysis/adversarial_search.py
+
+=== RQ3: Adversarial Search ===
+Seeds: [42, 137, 2024, 31337, 99999]  |  Iterations/seed: 1000
+
+[rari_fETH_127 / phi_reentrancy] Reentrancy Status
+  Seed 42: 1000 iterations...
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=10, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=15, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=81, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=94, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=116, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=156, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=158, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=159, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=201, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=208, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=211, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=230, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=250, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=251, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=262, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=264, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=278, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=299, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=303, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=340, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=348, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=364, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=376, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=405, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=409, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=422, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=428, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=445, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=474, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=519, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=531, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=547, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=575, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=577, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=581, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=608, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=610, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=642, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=643, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=644, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=663, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=690, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=691, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=694, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=703, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=708, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=744, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=758, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=784, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=792, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=823, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=826, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=831, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=842, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=858, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=878, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=894, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=895, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=896, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=912, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=920, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=935, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=937, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=950, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=956, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=967, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=968, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=997, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=42, iter=998, sel=0x42966c68
+  Seed 137: 1000 iterations...
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=6, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=46, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=67, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=81, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=88, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=108, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=116, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=131, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=164, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=178, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=210, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=211, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=218, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=224, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=240, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=249, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=292, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=301, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=304, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=307, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=315, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=323, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=325, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=332, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=339, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=355, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=374, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=383, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=397, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=398, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=405, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=410, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=421, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=432, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=438, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=448, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=462, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=473, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=503, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=517, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=529, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=532, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=544, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=569, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=599, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=615, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=632, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=637, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=642, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=653, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=694, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=696, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=707, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=714, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=717, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=747, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=748, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=753, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=764, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=771, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=774, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=794, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=810, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=814, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=832, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=836, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=853, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=855, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=860, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=887, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=889, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=892, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=919, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=920, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=940, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=137, iter=977, sel=0xe8eda9df
+  Seed 2024: 1000 iterations...
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=24, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=50, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=65, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=79, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=104, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=109, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=113, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=126, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=140, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=148, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=169, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=199, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=211, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=216, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=218, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=219, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=236, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=243, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=256, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=274, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=275, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=283, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=294, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=299, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=376, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=382, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=405, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=475, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=481, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=494, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=496, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=532, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=534, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=541, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=550, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=566, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=575, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=577, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=605, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=613, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=617, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=623, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=625, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=646, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=658, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=661, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=678, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=685, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=748, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=765, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=766, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=769, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=771, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=780, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=784, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=836, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=843, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=847, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=868, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=882, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=884, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=903, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=976, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=977, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=994, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=2024, iter=999, sel=0x3d18b912
+  Seed 31337: 1000 iterations...
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=15, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=25, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=56, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=77, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=95, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=106, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=119, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=129, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=136, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=149, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=174, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=199, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=221, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=223, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=256, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=324, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=334, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=359, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=368, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=382, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=383, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=390, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=402, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=412, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=416, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=423, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=424, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=432, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=441, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=445, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=453, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=461, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=464, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=471, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=485, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=502, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=503, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=506, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=517, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=522, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=524, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=541, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=560, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=575, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=593, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=646, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=648, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=671, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=716, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=756, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=774, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=807, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=815, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=838, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=887, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=888, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=900, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=905, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=908, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=917, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=925, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=943, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=31337, iter=979, sel=0xe8eda9df
+  Seed 99999: 1000 iterations...
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=2, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=18, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=22, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=24, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=29, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=34, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=51, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=56, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=71, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=77, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=112, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=138, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=143, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=158, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=186, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=232, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=266, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=300, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=302, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=326, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=329, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=333, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=340, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=359, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=366, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=369, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=379, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=388, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=394, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=413, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=414, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=419, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=431, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=437, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=462, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=489, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=534, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=538, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=541, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=549, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=550, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=560, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=563, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=569, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=595, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=602, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=603, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=609, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=629, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=640, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=643, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=644, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=651, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=668, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=678, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=679, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=690, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=697, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=714, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=762, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=763, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=772, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=805, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=813, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=823, sel=0x23b872dd
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=827, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=845, sel=0x42966c68
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=849, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=872, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=906, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=915, sel=0x3d18b912
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=926, sel=0x095ea7b3
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=963, sel=0xe8eda9df
+  ⚠ BYPASS PHÁT HIỆN: seed=99999, iter=976, sel=0xe8eda9df
+  Kết quả: 348/5000 bypass (6.96%)
+
+✓ Tổng: 348/5000 bypass
+✓ Kết quả lưu tại: D:\PCWuan\Research\Sound_SmartConstract_Guard\Sound_SmartConstract_Guard\results\rq3\bypass_attempts.csv
+
+PC MINH QUÂN@LAPTOP-4OTK8GAL MINGW64 /d/PCWuan/Research/Sound_SmartConstract_Guard/Sound_SmartConstract_Guard (main)
+
+
+
+
+PC MINH QUÂN@LAPTOP-4OTK8GAL MINGW64 /d/PCWuan/Research/Sound_SmartConstract_Guard/Sound_SmartConstract_Guard (main)
+$ python analysis/budget_selector.py
+D:\PCWuan\Research\Sound_SmartConstract_Guard\Sound_SmartConstract_Guard\analysis\budget_selector.py:1: SyntaxWarning: invalid escape sequence '\ '
+  """
+D:\PCWuan\Research\Sound_SmartConstract_Guard\Sound_SmartConstract_Guard\analysis\budget_selector.py:79: SyntaxWarning: invalid escape sequence '\ '
+  """
+
+=== Budget Selector (Algorithm 1) — rari_fETH_127 ===
+Tổng 1 bất biến, sweep 5 mức B
+
+  B=   5,000: chọn 1 bất biến, weight=1.00, lb_gas=2,100, util=42.0%
+  B=  10,000: chọn 1 bất biến, weight=1.00, lb_gas=2,100, util=21.0%
+  B=  20,000: chọn 1 bất biến, weight=1.00, lb_gas=2,100, util=10.5%
+  B=  50,000: chọn 1 bất biến, weight=1.00, lb_gas=2,100, util=4.2%
+  B= 100,000: chọn 1 bất biến, weight=1.00, lb_gas=2,100, util=2.1%
+
+✓ Kết quả lưu tại: D:\PCWuan\Research\Sound_SmartConstract_Guard\Sound_SmartConstract_Guard\results\rq2\budget_sweep_rari_fETH_127.json
+
+── Pareto frontier (weight, lb_gas) ──
+  weight=1.00  gas_lb=2,100  slots=1
+  weight=1.00  gas_lb=2,100  slots=1
+  weight=1.00  gas_lb=2,100  slots=1
+  weight=1.00  gas_lb=2,100  slots=1
+  weight=1.00  gas_lb=2,100  slots=1
+
+PC MINH QUÂN@LAPTOP-4OTK8GAL MINGW64 /d/PCWuan/Research/Sound_SmartConstract_Guard/Sound_SmartConstract_Guard (main)
+$ 

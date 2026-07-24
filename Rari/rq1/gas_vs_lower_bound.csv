@@ -1,0 +1,2 @@
+contract_id,invariant_id,invariant_label,read_set_size,lower_bound_gas,gas_used,ratio,block
+rari_fETH_127,phi_reentrancy,Reentrancy Status,1,2100,273059,130.0281,14684813

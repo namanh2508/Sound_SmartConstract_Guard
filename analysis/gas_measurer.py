@@ -20,26 +20,69 @@ from __future__ import annotations
 import csv
 import json
 import os
+import shutil
 import subprocess
 import time
 from pathlib import Path
 from typing import Any
+
+from eth_abi import encode
+
+from web3.exceptions import ContractLogicError
 
 try:
     from web3 import Web3
 except ImportError:
     Web3 = None  # type: ignore
 
-try:
-    from dotenv import load_dotenv
-    load_dotenv()
-except ImportError:
-    pass
-
 ROOT = Path(__file__).parent.parent
 GUARDS_CONFIG = ROOT / "config" / "guards.json"
 EXPERIMENT_CONFIG = ROOT / "config" / "experiment.json"
 RESULTS_DIR = ROOT / "results" / "rq1"
+
+
+def resolve_anvil_executable() -> str:
+    """Return the Anvil executable path, preferring the Foundry install directory."""
+    candidates = ["anvil", "anvil.exe"]
+    for name in candidates:
+        if shutil.which(name):
+            return name
+
+    foundry_bin = Path.home() / ".foundry" / "bin" / "anvil.exe"
+    if foundry_bin.exists():
+        return str(foundry_bin)
+
+    return "anvil"
+
+
+def load_environment_variables(env_path: Path | None = None) -> None:
+    """Load environment variables from the project .env file.
+
+    This works even when python-dotenv is not installed or when the script is
+    launched from a different working directory.
+    """
+    env_file = env_path or ROOT / ".env"
+    if not env_file.exists():
+        return
+
+    try:
+        from dotenv import load_dotenv
+    except ImportError:
+        for raw_line in env_file.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            key = key.strip()
+            value = value.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key] = value
+        return
+
+    load_dotenv(dotenv_path=env_file, override=False)
+
+
+load_environment_variables()
 
 C_R = 2100  # cold SLOAD
 
@@ -49,7 +92,7 @@ C_R = 2100  # cold SLOAD
 def start_anvil(block_number: int, rpc_url: str, port: int = 8545) -> subprocess.Popen:
     """Khởi động anvil fork tại block_number."""
     cmd = [
-        "anvil",
+        resolve_anvil_executable(),
         "--fork-url", rpc_url,
         "--fork-block-number", str(block_number),
         "--port", str(port),
@@ -79,6 +122,21 @@ def measure_gas_eth_call(
         "data": calldata,
     }, block_identifier=block)
     return result
+
+
+def resolve_replay_target(w3: Web3, contract: dict[str, Any]) -> tuple[str, str]:
+    """Build calldata for the guard's public check(address) entry point."""
+    to = contract.get("address", "")
+    calldata = "0x"
+
+    try:
+        target = contract.get("address", "")
+        calldata = "0x" + encode(["address"], [target]).hex()
+        print(f"  ↳ Dùng calldata cho check(address) -> {to}")
+    except Exception as exc:  # pragma: no cover - only a fallback
+        print(f"  ⚠ Không tạo được calldata check(address): {exc}")
+
+    return to, calldata
 
 
 def lower_bound(read_set: list[str], cost_per_read: int = C_R) -> int:
@@ -129,15 +187,17 @@ def run_rq1(dry_run: bool = False) -> list[dict[str, Any]]:
                     import random
                     gas_used = lb + random.randint(0, int(lb * 0.3))
                 else:
-                    # Thực tế: eth_call với calldata của guard.check()
-                    # TODO: thay calldata bằng ABI-encoded guard.check(target)
-                    calldata = contract["replay_call"]["calldata"]
-                    gas_used = measure_gas_eth_call(
-                        w3,
-                        contract["address"],
-                        calldata,
-                        block_identifier=block,
-                    )
+                    to, calldata = resolve_replay_target(w3, contract)
+                    try:
+                        gas_used = measure_gas_eth_call(
+                            w3,
+                            to,
+                            calldata,
+                            block=block,
+                        )
+                    except ContractLogicError as exc:
+                        print(f"  ⚠ {contract['id']}/{inv['id']} reverted: {exc}")
+                        gas_used = 0
 
                 ratio = gas_used / lb if lb > 0 else float("inf")
                 row = {

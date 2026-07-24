@@ -1,0 +1,72 @@
+[
+  {
+    "budget": 5000,
+    "selected_invariants": [
+      "phi_reentrancy"
+    ],
+    "union_read_set": [
+      "0x0"
+    ],
+    "union_read_set_size": 1,
+    "total_weight": 1.0,
+    "lower_bound_gas": 2100,
+    "cost_per_read": 2100,
+    "budget_utilization": 0.42
+  },
+  {
+    "budget": 10000,
+    "selected_invariants": [
+      "phi_reentrancy"
+    ],
+    "union_read_set": [
+      "0x0"
+    ],
+    "union_read_set_size": 1,
+    "total_weight": 1.0,
+    "lower_bound_gas": 2100,
+    "cost_per_read": 2100,
+    "budget_utilization": 0.21
+  },
+  {
+    "budget": 20000,
+    "selected_invariants": [
+      "phi_reentrancy"
+    ],
+    "union_read_set": [
+      "0x0"
+    ],
+    "union_read_set_size": 1,
+    "total_weight": 1.0,
+    "lower_bound_gas": 2100,
+    "cost_per_read": 2100,
+    "budget_utilization": 0.105
+  },
+  {
+    "budget": 50000,
+    "selected_invariants": [
+      "phi_reentrancy"
+    ],
+    "union_read_set": [
+      "0x0"
+    ],
+    "union_read_set_size": 1,
+    "total_weight": 1.0,
+    "lower_bound_gas": 2100,
+    "cost_per_read": 2100,
+    "budget_utilization": 0.042
+  },
+  {
+    "budget": 100000,
+    "selected_invariants": [
+      "phi_reentrancy"
+    ],
+    "union_read_set": [
+      "0x0"
+    ],
+    "union_read_set_size": 1,
+    "total_weight": 1.0,
+    "lower_bound_gas": 2100,
+    "cost_per_read": 2100,
+    "budget_utilization": 0.021
+  }
+]

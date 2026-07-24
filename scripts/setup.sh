@@ -17,7 +17,18 @@ if ! command -v forge &>/dev/null; then
   curl -L https://foundry.paradigm.xyz | bash
   # shellcheck source=/dev/null
   source "$HOME/.bashrc" 2>/dev/null || source "$HOME/.zshrc" 2>/dev/null || true
-  foundryup
+
+  FOUNDRY_BIN_DIR="$HOME/.foundry/bin"
+  export PATH="$FOUNDRY_BIN_DIR:$PATH"
+
+  if [ -x "$FOUNDRY_BIN_DIR/foundryup" ]; then
+    "$FOUNDRY_BIN_DIR/foundryup"
+  elif command -v foundryup >/dev/null 2>&1; then
+    foundryup
+  else
+    echo "  ✗ Không tìm thấy foundryup sau khi cài. Hãy chạy: $FOUNDRY_BIN_DIR/foundryup"
+    exit 1
+  fi
 else
   echo "  ✓ Foundry đã có: $(forge --version)"
 fi
@@ -26,7 +37,7 @@ fi
 echo ""
 echo "[2/4] Cài thư viện Solidity..."
 if [ ! -d "lib/forge-std" ]; then
-  forge install foundry-rs/forge-std --no-commit
+  forge install foundry-rs/forge-std
   echo "  ✓ forge-std đã cài"
 else
   echo "  ✓ forge-std đã có"

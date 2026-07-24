@@ -1,0 +1,23 @@
+{
+  "_comment": "Rari Capital fETH_127 Pool Exploit",
+  "contracts": [
+    {
+      "id": "rari_fETH_127",
+      "address": "0x26267e41CeCa7C8E0f143554Af707336f27Fa051",
+      "label": "CEtherDelegate",
+      "known_violation_tx": "0xab486012f21be741c9e674ffda227e30518e8a1e37a5f1d58d0b0d41f6e76530",
+      "replay_call": {
+        "selector": "0xc5ebeaec",
+        "calldata": "0xc5ebeaec0000000000000000000000000000000000000000000006ba99a18d172000"
+      },
+      "invariants": [
+        {
+          "id": "phi_reentrancy",
+          "label": "Reentrancy Status",
+          "read_set": ["0x0"],
+          "protection_weight": 1.0
+        }
+      ]
+    }
+  ]
+}

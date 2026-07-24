@@ -25,6 +25,6 @@ python analysis/statistical_analysis.py
 END_TIME=$(date +%s)
 ELAPSED=$((END_TIME - START_TIME))
 echo ""
-echo "╔══════════════════════════════════════════════╗"
+echo "╔════════════════════════════════════════════════════╗"
 echo "║  Hoàn tất sau ${ELAPSED}s. Xem results/ và plots/  ║"
-echo "╚══════════════════════════════════════════════╝"
+echo "╚════════════════════════════════════════════════════╝"
